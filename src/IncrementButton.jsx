@@ -1,3 +1,7 @@
-export default function IncrementButton({ onIncrement }) {
-  return <button onClick={onIncrement}>Increment</button>;
+export default function IncrementButton({ dispatch }) {
+  return (
+    <button onClick={() => dispatch({ type: "increment" })}>
+      Increment
+    </button>
+  );
 }

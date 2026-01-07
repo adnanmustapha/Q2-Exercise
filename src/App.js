@@ -1,22 +1,20 @@
-import { useState } from "react";
+import { useReducer } from "react";
+import { counterReducer } from "./reducer";
 import Display from "./Display";
 import IncrementButton from "./IncrementButton";
 import LogList from "./LogList";
 
 export default function App() {
-  const [count, setCount] = useState(0);
-  const [logs, setLogs] = useState([]);
-
-  function increment() {
-    setCount(count + 1);
-    setLogs([...logs, `Count is now ${count}`]);
-  }
+  const [state, dispatch] = useReducer(counterReducer, {
+    count: 0,
+    logs: [],
+  });
 
   return (
     <div>
-      <Display count={count} />
-      <IncrementButton onIncrement={increment} />
-      <LogList logs={logs} />
+      <Display count={state.count} />
+      <IncrementButton dispatch={dispatch} />
+      <LogList logs={state.logs} />
     </div>
   );
 }
